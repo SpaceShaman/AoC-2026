@@ -1,7 +1,6 @@
 from pathlib import Path
 
 WAYPOINTS = "roygbv"
-WAYPOINTS_LEN = len(WAYPOINTS)
 
 
 def get_total_distance(program: list[str]) -> int:
@@ -34,9 +33,9 @@ def _rearrange(program: list[str]) -> list[str]:
 def _get_distance(current_position: str, destination: str) -> int:
     d = WAYPOINTS.index(destination) - WAYPOINTS.index(current_position)
     if d == 0:
-        return WAYPOINTS_LEN
+        return len(WAYPOINTS)
     elif d < 0:
-        return WAYPOINTS_LEN + d
+        return len(WAYPOINTS) + d
     else:
         return d
 
