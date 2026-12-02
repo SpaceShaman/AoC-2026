@@ -15,11 +15,14 @@ def _sort_by_count(numbers: list[int], *, reverse: bool) -> list[int]:
 
 
 if __name__ in "__main__":
-    input_file = (Path(__file__).parent / "input").read_text()
-    input_value = [int(item) for item in input_file.split("\n") if item != ""]
+    numbers = [
+        int(line)
+        for line in (Path(__file__).parent / "input").read_text().splitlines()
+        if line != ""
+    ]
 
-    most_common = multiply_three_most_common_values(input_value)
+    most_common = multiply_three_most_common_values(numbers)
     print(most_common)
 
-    barest = multiply_three_barest_values(input_value)
+    barest = multiply_three_barest_values(numbers)
     print(barest)
