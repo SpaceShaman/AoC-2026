@@ -1,14 +1,13 @@
+from math import prod
 from pathlib import Path
 
 
 def multiply_three_most_common_values(numbers: list[int]) -> int:
-    sorted_numbers = _sort_by_count(numbers, reverse=True)
-    return sorted_numbers[0] * sorted_numbers[1] * sorted_numbers[2]
+    return prod(_sort_by_count(numbers, reverse=True)[:3])
 
 
 def multiply_three_barest_values(numbers: list[int]) -> int:
-    sorted_numbers = _sort_by_count(numbers, reverse=False)
-    return sorted_numbers[0] * sorted_numbers[1] * sorted_numbers[2]
+    return prod(_sort_by_count(numbers, reverse=False)[:3])
 
 
 def _sort_by_count(numbers: list[int], *, reverse: bool) -> list[int]:
