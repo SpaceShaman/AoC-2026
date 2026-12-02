@@ -2,14 +2,10 @@ from pathlib import Path
 
 
 def multiply_three_most_common_values(numbers: list[int]) -> int:
-    counted = {}
-    for number in numbers:
-        if counted.get(number) is not None:
-            counted[number] += 1
-        else:
-            counted[number] = 0
-    sorted_values = sorted(counted.items(), key=lambda item: item[1], reverse=True)
-    return sorted_values[0][0] * sorted_values[1][0] * sorted_values[2][0]
+    sorted_numbers = sorted(
+        set(numbers), key=lambda value: numbers.count(value), reverse=True
+    )
+    return sorted_numbers[0] * sorted_numbers[1] * sorted_numbers[2]
 
 
 if __name__ in "__main__":
