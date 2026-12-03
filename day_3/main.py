@@ -17,11 +17,12 @@ def count_squares(map: Map) -> int:
 def _count_squares_for_tree(map: Map, idx: int, idy: int) -> int:
     squares = 0
     for next_to in range(idx + 1, len(map[0])):
+        distance = next_to - idx
         if (
             map[idy][next_to] == "#"
-            and idy + next_to <= len(map[0])
-            and map[idy + next_to][idx] == "#"
-            and map[idy + next_to][next_to] == "#"
+            and idy + distance < len(map[0])
+            and map[idy + distance][idx] == "#"
+            and map[idy + distance][next_to] == "#"
         ):
             squares += 1
     return squares
@@ -33,12 +34,13 @@ if __name__ in "__main__":
     # ]
     map = [
         list(row)
-        for row in """.#..#
-.....
-.....
-.#..#
-.....
-""".splitlines()
+        for row in """
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+""".lstrip("\n").splitlines()
     ]
     squares = count_squares(map)
     print(squares)
