@@ -1,5 +1,4 @@
-# from pathlib import Path
-
+from pathlib import Path
 
 type Map = list[list[str]]
 
@@ -29,18 +28,8 @@ def _count_squares_for_tree(map: Map, idx: int, idy: int) -> int:
 
 
 if __name__ in "__main__":
-    # map = [
-    #     list(row) for row in (Path(__file__).parent / "input").read_text().splitlines()
-    # ]
     map = [
-        list(row)
-        for row in """
-#.###
-.##.#
-##.##
-.#.#.
-.##.#
-""".lstrip("\n").splitlines()
+        list(row) for row in (Path(__file__).parent / "input").read_text().splitlines()
     ]
     squares = count_squares(map)
     print(squares)
