@@ -1,0 +1,37 @@
+import pytest
+
+from day_3.main import count_squares
+
+testdata = [
+    (
+        """#...#
+.....
+.....
+.....
+#...#""",
+        1,
+    ),
+    (
+        """.#..#
+    .....
+    .....
+    .#..#
+    .....""",
+        1,
+    ),
+    (
+        """.....
+    .....
+    .##..
+    .##..
+    .....""",
+        1,
+    ),
+]
+
+
+@pytest.mark.parametrize("data, expected", testdata)
+def test_count_squares(data: str, expected: int):
+    map = [list(row) for row in data.splitlines()]
+
+    assert count_squares(map) == expected
