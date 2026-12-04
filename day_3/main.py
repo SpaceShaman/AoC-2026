@@ -1,3 +1,5 @@
+from dataclasses import dataclass
+
 type Map = list[list[str]]
 
 
@@ -28,18 +30,36 @@ def _count_squares_for_tree(map: Map, idx: int, idy: int) -> int:
     return squares
 
 
+@dataclass(frozen=True)
+class Corner:
+    x: int
+    y: int
+
+    def is_correct(self, map: Map) -> bool:
+        return self.x < len(map[0]) and self.y < len(map)
+
+
 def _count_rotated_squares_for_tree(map: Map, idx: int, idy: int) -> int:
     squares = 0
     for next_to_y in range(idy, len(map)):
         for next_to_x in range(idx + 1, len(map[0])):
-            distance_y = next_to_y - idy
             distance_x = next_to_x - idx
+            distance_y = next_to_y - idy
+
+            right_top = Corner(next_to_x, next_to_y)
+            if not right_top.is_correct(map):
+                continue
+            left_bottom = Corner(idx - distance_y, idy + distance_x)
+            if not left_bottom.is_correct(map):
+                continue
+            right_bottom = Corner(next_to_x - distance_y, next_to_y + distance_x)
+            if not right_bottom.is_correct(map):
+                continue
+
             if (
-                map[next_to_y][next_to_x] == "#"
-                and idy + distance_x < len(map)
-                and map[idy + distance_x][idx - distance_y] == "#"
-                and next_to_y + distance_x < len(map)
-                and map[next_to_y + distance_x][next_to_x - distance_y] == "#"
+                map[right_top.y][right_top.x] == "#"
+                and map[left_bottom.y][left_bottom.x] == "#"
+                and map[right_bottom.y][right_bottom.x] == "#"
             ):
                 squares += 1
     return squares
@@ -52,13 +72,11 @@ if __name__ in "__main__":
     map = [
         list(row)
         for row in """
-#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
 """.lstrip("\n").splitlines()
     ]
 
