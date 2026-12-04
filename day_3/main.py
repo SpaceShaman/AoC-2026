@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from pathlib import Path
 
 type Map = list[list[str]]
 
@@ -36,7 +37,9 @@ class Corner:
     y: int
 
     def is_correct(self, map: Map) -> bool:
-        return self.x < len(map[0]) and self.y < len(map)
+        return (
+            self.x < len(map[0]) and self.y < len(map) and self.x >= 0 and self.y >= 0
+        )
 
 
 def _count_rotated_squares_for_tree(map: Map, idx: int, idy: int) -> int:
@@ -66,18 +69,8 @@ def _count_rotated_squares_for_tree(map: Map, idx: int, idy: int) -> int:
 
 
 if __name__ in "__main__":
-    # map = [
-    #     list(row) for row in (Path(__file__).parent / "input").read_text().splitlines()
-    # ]
     map = [
-        list(row)
-        for row in """
-#.###
-.##.#
-##.##
-.#.#.
-.##.#
-""".lstrip("\n").splitlines()
+        list(row) for row in (Path(__file__).parent / "input").read_text().splitlines()
     ]
 
     squares = count_squares(map, rotated=True)
