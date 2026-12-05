@@ -42,12 +42,7 @@ def _is_correct(sequence: str, barcode: str) -> bool:
 
 
 if __name__ in "__main__":
-    barcodes = (Path(__file__).parent / "input").read_text().replace("\n", "")
+    barcodes = (Path(__file__).parent / "input").read_text().splitlines()
 
-    barcode = "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
-
-    instructions = get_fewest_number_of_instructions(barcode)
+    instructions = get_total_required_instructions(barcodes)
     print(instructions)
-
-    # for seq in _iterate_potential_sequence(barcode):
-    #     print(seq)
