@@ -39,10 +39,10 @@ if __name__ in "__main__":
         list(c) for c in (Path(__file__).parent / "input").read_text().splitlines()
     ]
 
-    total = get_total_required_instructions(barcodes)
-    print(total)
+    part_1 = get_total_required_instructions(barcodes)
+    print(part_1)
 
     barcode = list((Path(__file__).parent / "input").read_text().replace("\n", ""))
 
-    result = get_fewest_number_of_instructions(barcode)
-    print(result)
+    part_2 = get_fewest_number_of_instructions(barcode)
+    print(part_2)
