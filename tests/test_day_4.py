@@ -1,6 +1,9 @@
 import pytest
 
-from day_4.main import _get_total_instructions, get_total_required_instructions
+from day_4.main import (
+    get_fewest_number_of_instructions,
+    get_total_required_instructions,
+)
 
 BARCODES = [
     ("rgbrgbrgbr", 3),
@@ -9,12 +12,13 @@ BARCODES = [
     ("??bg?v??", 4),
     ("??b?????", 1),
     ("???", 1),
+    # ("rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r", 16),
 ]
 
 
 @pytest.mark.parametrize("code, expected", BARCODES)
 def test_get_total_instructions(code, expected):
-    assert _get_total_instructions(code) == expected
+    assert get_fewest_number_of_instructions(code) == expected
 
 
 def test_get_total_number_of_required_instructions():
