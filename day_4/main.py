@@ -1,11 +1,8 @@
 from pathlib import Path
 
 
-def get_total_required_instructions(barcodes: list[str]) -> int:
-    instructions = 0
-    for code in barcodes:
-        instructions += get_fewest_number_of_instructions(list(code))
-    return instructions
+def get_total_required_instructions(barcodes: list[list[str]]) -> int:
+    return sum([get_fewest_number_of_instructions(barcode) for barcode in barcodes])
 
 
 def get_fewest_number_of_instructions(barcode: list[str]) -> int:
@@ -38,7 +35,9 @@ def get_fewest_number_of_instructions(barcode: list[str]) -> int:
 
 
 if __name__ in "__main__":
-    barcodes = (Path(__file__).parent / "input").read_text().splitlines()
+    barcodes = [
+        list(c) for c in (Path(__file__).parent / "input").read_text().splitlines()
+    ]
 
     total = get_total_required_instructions(barcodes)
     print(total)
