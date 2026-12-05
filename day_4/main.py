@@ -15,18 +15,16 @@ def _get_total_instructions(barcode: str) -> int:
         instructions = ""
         for symbol in code:
             instructions += symbol
-            if (
-                _is_sequence_correct(instructions, list(code))
-                and len(instructions) < total
-            ):
+            if len(instructions) < total and _is_sequence_correct(instructions, code):
                 total = len(instructions)
     return total
 
 
-def _is_sequence_correct(instructions: str, barcode: list[str]) -> bool:
-    while barcode:
+def _is_sequence_correct(instructions: str, barcode: str) -> bool:
+    code = list(barcode)
+    while code:
         for instruction in instructions:
-            if not barcode or barcode.pop(0) == instruction:
+            if not code or code.pop(0) == instruction:
                 continue
             return False
     return True
