@@ -8,18 +8,14 @@ INPUT = get_input(day=5).replace("[", "").replace("]", "").split()
 
 def _press_button(value: int, button: str) -> int:
     if button.startswith("*"):
-        return _multiplie(value, int(button[1:]))
+        return value * int(button[1:])
+    elif button.startswith("/"):
+        return value // int(button[1:])
+    elif "->" in button:
+        old, new = button.split("->")
+        return int(str(value).replace(old, new))
     else:
-        return _append(value, int(button))
-    return 0
-
-
-def _append(target: int, operand: int) -> int:
-    return int(f"{target}{operand}")
-
-
-def _multiplie(target: int, operand: int) -> int:
-    return target * operand
+        return int(f"{value}{button}")
 
 
 def _get_all_possible_combinations(buttons: list[str]) -> Generator[tuple[str, ...]]:

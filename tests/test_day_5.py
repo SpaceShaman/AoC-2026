@@ -14,3 +14,11 @@ def test_append():
 
 def test_multiplie():
     assert _press_button(3, "*3") == 9
+
+
+def test_divide():
+    assert _press_button(9, "/3") == 3
+
+
+def test_replace():
+    assert _press_button(101, "1->8") == 808
