@@ -6,6 +6,19 @@ INPUT = {
 }
 
 
+type Lights = dict[str, list[str]]
+
+
+def get_middle_light_id(lights: Lights) -> str:
+    lights_with_four_connections = {}
+    for light_id, connections in lights.items():
+        if _get_number_of_connections(lights, light_id) == 4:
+            lights_with_four_connections[light_id] = connections
+    if len(lights_with_four_connections) > 1:
+        return get_middle_light_id(lights_with_four_connections)
+    return next(iter(lights_with_four_connections.keys()))
+
+
 # def part_1() -> int:
 #     return return
 
@@ -14,7 +27,7 @@ INPUT = {
 #     return
 
 
-def _get_number_of_connections(lights: dict[str, list[str]], light_id: str) -> int:
+def _get_number_of_connections(lights: Lights, light_id: str) -> int:
     connections = len(lights[light_id])
     for con in lights.values():
         if light_id in con:
