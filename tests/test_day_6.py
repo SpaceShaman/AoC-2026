@@ -23,13 +23,13 @@ from day_6 import _get_number_of_connections
     ],
 )
 def test_get_number_of_connections(light_id, expected):
-    instruction = [
-        "7-8",
-        "6-9,8",
-        "1-4,6",
-        "5-7,6,2",
-        "9-2,4",
-        "3-1",
-        "8-3",
-    ]
+    instruction = {
+        "7": ["8"],
+        "6": ["9", "8"],
+        "1": ["4", "6"],
+        "5": ["7", "6", "2"],
+        "9": ["2", "4"],
+        "3": ["1"],
+        "8": ["3"],
+    }
     assert _get_number_of_connections(instruction, light_id) == expected
