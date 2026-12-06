@@ -22,3 +22,8 @@ def test_divide():
 
 def test_replace():
     assert _press_button(101, "1->8") == 808
+
+
+def test_octal():
+    assert _press_button(123, "oct") == 173
+    assert _press_button(173, "oct") == 255

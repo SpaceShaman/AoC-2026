@@ -14,6 +14,8 @@ def _press_button(value: int, button: str) -> int:
     elif "->" in button:
         old, new = button.split("->")
         return int(str(value).replace(old, new))
+    elif button == "oct":
+        return int(str(oct(value))[2:])
     else:
         return int(f"{value}{button}")
 
