@@ -1,5 +1,6 @@
-from pathlib import Path
+from utils import get_input
 
+INPUT = list(get_input(day=2).replace("\n", ""))
 WAYPOINTS = "roygbv"
 
 
@@ -40,11 +41,14 @@ def _get_distance(current_position: str, destination: str) -> int:
         return d
 
 
+def part_1() -> int:
+    return get_total_distance(INPUT)
+
+
+def part_2() -> int:
+    return get_longest_distance(INPUT)
+
+
 if __name__ in "__main__":
-    program = list((Path(__file__).parent / "input").read_text().replace("\n", ""))
-
-    distance = get_total_distance(program)
-    print(distance)
-
-    distance = get_longest_distance(program)
-    print(distance)
+    print(part_1())
+    print(part_2())

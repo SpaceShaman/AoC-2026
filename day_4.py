@@ -1,4 +1,4 @@
-from pathlib import Path
+from utils import get_input
 
 
 def get_total_required_instructions(barcodes: list[list[str]]) -> int:
@@ -34,15 +34,16 @@ def get_fewest_number_of_instructions(barcode: list[str]) -> int:
     return 0
 
 
+def part_1() -> int:
+    input = [list(c) for c in get_input(day=4).splitlines()]
+    return get_total_required_instructions(input)
+
+
+def part_2() -> int:
+    input = list(get_input(day=4).replace("\n", ""))
+    return get_fewest_number_of_instructions(input)
+
+
 if __name__ in "__main__":
-    barcodes = [
-        list(c) for c in (Path(__file__).parent / "input").read_text().splitlines()
-    ]
-
-    part_1 = get_total_required_instructions(barcodes)
-    print(part_1)
-
-    barcode = list((Path(__file__).parent / "input").read_text().replace("\n", ""))
-
-    part_2 = get_fewest_number_of_instructions(barcode)
-    print(part_2)
+    print(part_1())
+    print(part_2())

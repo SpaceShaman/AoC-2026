@@ -1,6 +1,15 @@
 import pytest
 
-from day_3.main import count_squares
+from day_3 import count_squares, part_1, part_2
+
+
+def test_day_1_part_1():
+    assert part_1() == 309
+
+
+def test_day_2_part_2():
+    assert part_2() == 1321
+
 
 TESTDATA = [
     (

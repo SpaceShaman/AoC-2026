@@ -1,6 +1,8 @@
-from pathlib import Path
-
 type Map = list[list[str]]
+
+from utils import get_input
+
+INPUT = [list(row) for row in get_input(day=3).splitlines()]
 
 
 def count_squares(map: Map, rotated: bool = False) -> int:
@@ -54,10 +56,14 @@ def _is_tree(map: Map, x: int, y: int) -> bool:
     return x < len(map[0]) and y < len(map) and x >= 0 and y >= 0 and map[y][x] == "#"
 
 
-if __name__ in "__main__":
-    map = [
-        list(row) for row in (Path(__file__).parent / "input").read_text().splitlines()
-    ]
+def part_1() -> int:
+    return count_squares(INPUT, rotated=False)
 
-    squares = count_squares(map, rotated=True)
-    print(squares)
+
+def part_2() -> int:
+    return count_squares(INPUT, rotated=True)
+
+
+if __name__ in "__main__":
+    print(part_1())
+    print(part_2())
