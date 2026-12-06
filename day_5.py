@@ -50,4 +50,14 @@ def part_1() -> int:
 
 if __name__ in "__main__":
     print(part_1())
-    # print(part_2())
+    #
+    # possible_numbers = set()
+    # for buttons in _all_possible_combinations(INPUT, 6):
+    #     output = 0
+    #     for button in buttons:
+    #         button_output = _press_button(output, button)
+    #         if len(str(button_output)) <= 4:
+    #             output = button_output
+    #     possible_numbers.add(output)
+    #
+    # print(sum(possible_numbers))
