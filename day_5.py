@@ -1,6 +1,31 @@
+from collections.abc import Generator
+from itertools import product
+
 from utils import get_input
 
-INPUT = get_input(day=5).split()
+INPUT = get_input(day=5).replace("[", "").replace("]", "").split()
+
+
+def _press_button(value: int, button: str) -> int:
+    if button.startswith("*"):
+        return _multiplie(value, int(button[1:]))
+    else:
+        return _append(value, int(button))
+    return 0
+
+
+def _append(target: int, operand: int) -> int:
+    return int(f"{target}{operand}")
+
+
+def _multiplie(target: int, operand: int) -> int:
+    return target * operand
+
+
+def _get_all_possible_combinations(buttons: list[str]) -> Generator[tuple[str, ...]]:
+    yield from product(buttons, repeat=1)
+    yield from product(buttons, repeat=2)
+    yield from product(buttons, repeat=3)
 
 
 def part_1() -> int:
@@ -12,5 +37,7 @@ def part_1() -> int:
 
 
 if __name__ in "__main__":
-    print(part_1())
+    # print(part_1())
     # print(part_2())
+    for buttons in _get_all_possible_combinations(INPUT):
+        print(buttons)
