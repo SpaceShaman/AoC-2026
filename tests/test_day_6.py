@@ -1,9 +1,15 @@
 import pytest
 
-from day_6 import _get_number_of_connections, _prepare_lights, get_middle_light_id
+from day_6 import (
+    _get_number_of_connections,
+    _prepare_lights,
+    get_middle_light_id,
+    part_1,
+)
 
-# def test_day_1_part_1():
-#     assert part_1() == 26346
+
+def test_day_1_part_1():
+    assert part_1() == "1594"
 
 
 # def test_day_2_part_2():
