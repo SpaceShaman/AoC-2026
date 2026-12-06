@@ -10,6 +10,7 @@ type Lights = dict[str, set[str]]
 
 
 def get_middle_light_id(lights: Lights) -> str:
+    lights = _prepare_lights(lights)
     while len(lights) > 1:
         lights_copy = lights.copy()
         for light_id in lights_copy:
@@ -53,18 +54,4 @@ def part_1() -> str:
 
 
 if __name__ in "__main__":
-    # print(part_1())
-
-    lights = {
-        "7": {"8"},
-        "6": {"9", "8"},
-        "1": {"4", "6"},
-        "5": {"7", "6", "2"},
-        "9": {"2", "4"},
-        "3": {"1"},
-        "8": {"3", "7"},
-    }
-
-    prepared = _prepare_lights(lights)
-    for key, value in prepared.items():
-        print(f"{key}: {value}")
+    print(part_1())
