@@ -1,6 +1,6 @@
 from utils import get_input
 
-INPUT = get_input(day=1)
+INPUT = get_input(day=5).split()
 
 
 def part_1() -> int:
