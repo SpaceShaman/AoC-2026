@@ -27,3 +27,8 @@ def test_replace():
 def test_octal():
     assert _press_button(123, "oct") == 173
     assert _press_button(173, "oct") == 255
+
+
+def test_bksp():
+    assert _press_button(123, "bksp") == 12
+    assert _press_button(1, "bksp") == 0
