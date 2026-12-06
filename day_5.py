@@ -7,7 +7,7 @@ INPUT = get_input(day=5).replace("[", "").replace("]", "").split()
 
 
 def get_sum_of_all_possible_numbers(buttons: list[str]) -> int:
-    return sum({_get_buttons_output(b) for b in _all_possible_combinations(buttons)})
+    return sum({_get_buttons_output(b) for b in _all_possible_combinations(buttons, 3)})
 
 
 def _get_buttons_output(buttons: Iterable[str]) -> int:
@@ -34,11 +34,10 @@ def _press_button(value: int, button: str) -> int:
 
 
 def _all_possible_combinations(
-    buttons: list[str],
+    buttons: list[str], max_repeat: int
 ) -> Generator[tuple[str, ...]]:
-    yield from product(buttons, repeat=1)
-    yield from product(buttons, repeat=2)
-    yield from product(buttons, repeat=3)
+    for repeat in range(1, max_repeat + 1):
+        yield from product(buttons, repeat=repeat)
 
 
 def part_1() -> int:
