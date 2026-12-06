@@ -9,14 +9,16 @@ INPUT = {
 type Lights = dict[str, set[str]]
 
 
-def get_middle_light_id(lights: Lights) -> str:
-    lights = _prepare_lights(lights)
-    while len(lights) > 1:
-        lights_copy = lights.copy()
-        for light_id in lights_copy:
-            if _get_number_of_connections(lights_copy, light_id) < 4:
-                _delete_light(lights, light_id)
-    return next(iter(lights.keys()))
+def get_middle_light_id(lights: Lights, lights_prepared: bool = False) -> str:
+    if not lights_prepared:
+        lights = _prepare_lights(lights)
+    lights_copy = lights.copy()
+    for light_id in lights_copy:
+        if _get_number_of_connections(lights_copy, light_id) < 4:
+            _delete_light(lights, light_id)
+    if len(lights) > 1:
+        get_middle_light_id(lights, True)
+    return next(iter(lights))
 
 
 def _prepare_lights(lights: Lights) -> Lights:

@@ -8,11 +8,11 @@ from day_6 import (
 )
 
 
-def test_day_1_part_1():
+def test_day_6_part_1():
     assert part_1() == "1594"
 
 
-# def test_day_2_part_2():
+# def test_day_6_part_2():
 #     assert part_2() == 1965
 
 
