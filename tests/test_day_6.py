@@ -1,6 +1,6 @@
 import pytest
 
-from day_6 import _get_number_of_connections, get_middle_light_id
+from day_6 import _get_number_of_connections, _prepare_lights, get_middle_light_id
 
 # def test_day_1_part_1():
 #     assert part_1() == 26346
@@ -11,14 +11,28 @@ from day_6 import _get_number_of_connections, get_middle_light_id
 
 
 INPUT = {
-    "7": ["8"],
-    "6": ["9", "8"],
-    "1": ["4", "6"],
-    "5": ["7", "6", "2"],
-    "9": ["2", "4"],
-    "3": ["1"],
-    "8": ["3", "7"],
+    "7": {"8"},
+    "6": {"9", "8"},
+    "1": {"4", "6"},
+    "5": {"7", "6", "2"},
+    "9": {"2", "4"},
+    "3": {"1"},
+    "8": {"3", "7"},
 }
+
+
+def test_prepare_lights():
+    assert _prepare_lights(INPUT) == {
+        "7": {"5", "8"},
+        "6": {"9", "1", "5", "8"},
+        "1": {"4", "3", "6"},
+        "5": {"7", "2", "6"},
+        "9": {"2", "4", "6"},
+        "3": {"1", "8"},
+        "8": {"7", "3", "6"},
+        "4": {"1", "9"},
+        "2": {"9", "5"},
+    }
 
 
 @pytest.mark.parametrize(
