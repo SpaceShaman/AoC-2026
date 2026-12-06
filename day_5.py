@@ -1,9 +1,20 @@
-from collections.abc import Generator
+from collections.abc import Generator, Iterable
 from itertools import product
 
 from utils import get_input
 
 INPUT = get_input(day=5).replace("[", "").replace("]", "").split()
+
+
+def get_sum_of_all_possible_numbers(buttons: list[str]) -> int:
+    return sum({_get_buttons_output(b) for b in _all_possible_combinations(buttons)})
+
+
+def _get_buttons_output(buttons: Iterable[str]) -> int:
+    output = 0
+    for button in buttons:
+        output = _press_button(output, button)
+    return output
 
 
 def _press_button(value: int, button: str) -> int:
@@ -22,7 +33,9 @@ def _press_button(value: int, button: str) -> int:
         return int(f"{value}{button}")
 
 
-def _get_all_possible_combinations(buttons: list[str]) -> Generator[tuple[str, ...]]:
+def _all_possible_combinations(
+    buttons: list[str],
+) -> Generator[tuple[str, ...]]:
     yield from product(buttons, repeat=1)
     yield from product(buttons, repeat=2)
     yield from product(buttons, repeat=3)
@@ -39,5 +52,4 @@ def part_1() -> int:
 if __name__ in "__main__":
     # print(part_1())
     # print(part_2())
-    for buttons in _get_all_possible_combinations(INPUT):
-        print(buttons)
+    ...
