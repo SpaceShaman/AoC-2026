@@ -11,11 +11,27 @@ type Lights = dict[str, list[str]]
 
 def get_middle_light_id(lights: Lights) -> str:
     while len(lights) > 1:
-        for light_id in lights.copy():
-            if _get_number_of_connections(lights, light_id) < 4:
-                del lights[light_id]
-        print(len(lights))
+        lights_copy = lights.copy()
+        for light_id in lights_copy:
+            if _get_number_of_connections(lights_copy, light_id) < 4:
+                _delete_light(lights, light_id)
     return next(iter(lights.keys()))
+
+
+def _get_number_of_connections(lights: Lights, light_id: str) -> int:
+    connections = len(lights[light_id])
+    for con in (value for key, value in lights.items() if key not in lights[light_id]):
+        if light_id in con:
+            connections += 1
+    return connections
+
+
+def _delete_light(lights: Lights, light_id: str) -> Lights:
+    del lights[light_id]
+    for key, value in lights.items():
+        if light_id in value:
+            lights[key] = [v for v in value if v != light_id]
+    return lights
 
 
 def part_1() -> str:
@@ -24,17 +40,6 @@ def part_1() -> str:
 
 # def part_2() -> int:
 #     return
-
-
-def _get_number_of_connections(lights: Lights, light_id: str) -> int:
-    connections = len(lights[light_id])
-    local_lights = (
-        value for key, value in lights.items() if key not in lights[light_id]
-    )
-    for con in local_lights:
-        if light_id in con:
-            connections += 1
-    return connections
 
 
 if __name__ in "__main__":
