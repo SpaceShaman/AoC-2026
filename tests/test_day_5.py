@@ -2,12 +2,14 @@ from day_5 import (
     _get_buttons_output,
     _press_button,
     get_sum_of_all_possible_numbers,
+    part_1,
 )
 
-# def test_day_1_part_1():
-#     assert part_1() == 8005
-#
-#
+
+def test_day_1_part_1():
+    assert part_1() == 26346
+
+
 # def test_day_2_part_2():
 #     assert part_2() == 1965
 

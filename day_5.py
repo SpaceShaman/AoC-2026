@@ -42,7 +42,7 @@ def _all_possible_combinations(
 
 
 def part_1() -> int:
-    return 0
+    return get_sum_of_all_possible_numbers(INPUT)
 
 
 # def part_2() -> int:
@@ -50,6 +50,5 @@ def part_1() -> int:
 
 
 if __name__ in "__main__":
-    # print(part_1())
+    print(part_1())
     # print(part_2())
-    ...
