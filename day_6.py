@@ -1,5 +1,4 @@
 import math
-import os
 
 from utils import get_input
 
@@ -14,15 +13,9 @@ type Grid = list[list[str]]
 
 
 def get_middle_light_id(lights: Lights, lights_prepared: bool = False) -> str:
-    if not lights_prepared:
-        lights = _prepare_lights(lights)
-    lights_copy = lights.copy()
-    for light_id in lights_copy:
-        if _get_number_of_connections(lights_copy, light_id) < 4:
-            _delete_light(lights, light_id)
-    if len(lights) > 1:
-        get_middle_light_id(lights, True)
-    return next(iter(lights))
+    grid = _get_grid(_prepare_lights(lights))
+    grid_center = int((len(grid) - 1) / 2)
+    return grid[grid_center][grid_center]
 
 
 def _prepare_lights(lights: Lights) -> Lights:
@@ -36,42 +29,11 @@ def _prepare_lights(lights: Lights) -> Lights:
     return output
 
 
-def _get_number_of_connections(lights: Lights, light_id: str) -> int:
-    connections = len(lights[light_id])
-    for con in (value for key, value in lights.items() if key not in lights[light_id]):
-        if light_id in con:
-            connections += 1
-    return connections
-
-
-def _delete_light(lights: Lights, light_id: str) -> Lights:
-    del lights[light_id]
-    for key, value in lights.items():
-        if light_id in value:
-            lights[key] = [v for v in value if v != light_id]
-    return lights
-
-
-def part_1() -> str:
-    return get_middle_light_id(INPUT)
-
-
-# def part_2() -> int:
-#     return
-
-
-def print_grid(grid: list[list[str]]):
-    os.system("clear")
-    for g in grid:
-        print("".join(f"{gg!s:<{8}}" for gg in g))
-
-
 def _get_grid(lights: Lights) -> list[list[str]]:
     grid_width = _get_grid_widht(lights)
     corners = [light_id for light_id, conn in lights.items() if len(conn) == 2]
     grid = [[corners[0]]]
     while lights:
-        print_grid(grid)
         if len(grid[-1]) == grid_width:
             grid.append([_get_next_light(grid, lights)])
         else:
@@ -117,21 +79,35 @@ def _get_grid_widht(lights: Lights) -> int:
     return int(math.sqrt(len(lights)))
 
 
+def part_1() -> str:
+    return get_middle_light_id(INPUT)
+
+
+# def part_2() -> int:
+#     return
+
+
+# def print_grid(grid: list[list[str]]):
+#     os.system("clear")
+#     for g in grid:
+#         print("".join(f"{gg!s:<{8}}" for gg in g))
+
+
 if __name__ in "__main__":
-    # print(part_1())
+    print(part_1())
 
-    lights = _prepare_lights(
-        {
-            "7": ["8"],
-            "6": ["9", "8"],
-            "1": ["4", "6"],
-            "5": ["7", "6", "2"],
-            "9": ["2", "4"],
-            "3": ["1"],
-            "8": ["3", "7"],
-        }
-    )
-
-    print(lights)
-    grid = _get_grid(lights)
-    print_grid(grid)
+    # lights = _prepare_lights(
+    #     {
+    #         "7": ["8"],
+    #         "6": ["9", "8"],
+    #         "1": ["4", "6"],
+    #         "5": ["7", "6", "2"],
+    #         "9": ["2", "4"],
+    #         "3": ["1"],
+    #         "8": ["3", "7"],
+    #     }
+    # )
+    #
+    # print(lights)
+    # grid = _get_grid(lights)
+    # print_grid(grid)

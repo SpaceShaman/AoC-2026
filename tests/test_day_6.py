@@ -1,7 +1,4 @@
-import pytest
-
 from day_6 import (
-    _get_number_of_connections,
     _prepare_lights,
     get_middle_light_id,
     part_1,
@@ -39,22 +36,6 @@ def test_prepare_lights():
         "4": ["1", "9"],
         "2": ["5", "9"],
     }
-
-
-@pytest.mark.parametrize(
-    "light_id, expected",
-    [
-        ("7", 2),
-        ("6", 4),
-        ("1", 3),
-        ("5", 3),
-        ("9", 3),
-        ("3", 2),
-        ("8", 3),
-    ],
-)
-def test_get_number_of_connections(light_id, expected):
-    assert _get_number_of_connections(INPUT, light_id) == expected
 
 
 def test_get_middle_light_id():
