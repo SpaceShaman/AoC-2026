@@ -1,4 +1,5 @@
 import math
+import os
 
 from utils import get_input
 
@@ -29,10 +30,10 @@ def _prepare_lights(lights: Lights) -> Lights:
     return output
 
 
-def _get_grid(lights: Lights) -> list[list[str]]:
+def _get_grid(lights: Lights, rotation: int = 0) -> list[list[str]]:
     grid_width = _get_grid_widht(lights)
     corners = [light_id for light_id, conn in lights.items() if len(conn) == 2]
-    grid = [[corners[0]]]
+    grid = [[corners[rotation]]]
     while lights:
         if len(grid[-1]) == grid_width:
             grid.append([_get_next_light(grid, lights)])
@@ -42,6 +43,14 @@ def _get_grid(lights: Lights) -> list[list[str]]:
             break
 
     return grid
+
+
+def _get_coordinates(grid: Grid, light: str) -> tuple[int, int]:
+    for y, row in enumerate(grid):
+        for x, l in enumerate(row):
+            if l == light:
+                return x, y
+    raise ValueError("Not found")
 
 
 def _get_next_light(grid: Grid, lights: Lights) -> str:
@@ -83,31 +92,40 @@ def part_1() -> str:
     return get_middle_light_id(INPUT)
 
 
-# def part_2() -> int:
-#     return
+# def part_2() -> str:
+#     grid = _get_grid(_prepare_lights(INPUT))
+#     for x, row in enumerate(grid):
+#         for y, light in enumerate(row):
+#             if light == "2026":
+#                 return f"{x}{y}"
+#     raise ValueError("Not found")
 
 
-# def print_grid(grid: list[list[str]]):
-#     os.system("clear")
-#     for g in grid:
-#         print("".join(f"{gg!s:<{8}}" for gg in g))
+def print_grid(grid: list[list[str]]):
+    os.system("clear")
+    for g in grid:
+        print("".join(f"{gg!s:<{8}}" for gg in g))
 
 
 if __name__ in "__main__":
-    print(part_1())
+    # print(part_1())
+    # print(part_2())
 
-    # lights = _prepare_lights(
-    #     {
-    #         "7": ["8"],
-    #         "6": ["9", "8"],
-    #         "1": ["4", "6"],
-    #         "5": ["7", "6", "2"],
-    #         "9": ["2", "4"],
-    #         "3": ["1"],
-    #         "8": ["3", "7"],
-    #     }
-    # )
-    #
-    # print(lights)
-    # grid = _get_grid(lights)
-    # print_grid(grid)
+    lights = _prepare_lights(
+        {
+            "7": ["8"],
+            "6": ["9", "8"],
+            "1": ["4", "6"],
+            "5": ["7", "6", "2"],
+            "9": ["2", "4"],
+            "3": ["1"],
+            "8": ["3", "7"],
+        }
+    )
+
+    print(lights)
+    grid = _get_grid(lights)
+    print_grid(grid)
+    print(grid)
+    coord = _get_coordinates(grid, "1")
+    print(coord)

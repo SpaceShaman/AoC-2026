@@ -1,8 +1,4 @@
-from day_6 import (
-    _prepare_lights,
-    get_middle_light_id,
-    part_1,
-)
+from day_6 import _get_coordinates, _prepare_lights, get_middle_light_id, part_1
 
 
 def test_day_6_part_1():
@@ -40,3 +36,12 @@ def test_prepare_lights():
 
 def test_get_middle_light_id():
     assert get_middle_light_id(INPUT) == "6"
+
+
+def test_get_coordinates():
+    grid = [
+        ["7", "8", "3"],
+        ["5", "6", "1"],
+        ["2", "9", "4"],
+    ]
+    assert _get_coordinates(grid, "1") == (2, 1)
