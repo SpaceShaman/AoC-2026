@@ -1,5 +1,4 @@
 import math
-import os
 
 from utils import get_input
 
@@ -92,17 +91,26 @@ def part_1() -> str:
     return get_middle_light_id(INPUT)
 
 
-# def part_2() -> str:
-#     grid = _get_grid(_prepare_lights(INPUT))
-#     for x, row in enumerate(grid):
-#         for y, light in enumerate(row):
-#             if light == "2026":
-#                 return f"{x}{y}"
-#     raise ValueError("Not found")
+def part_2() -> str:
+    for rotation in range(4):
+        grid = _get_grid(_prepare_lights(INPUT), rotation)
+        print_grid(grid)
+        coord_1 = _get_coordinates(grid, "1")
+        coord_2 = _get_coordinates(grid, "2")
+        coord_3 = _get_coordinates(grid, "3")
+        # print(coord_1[0] + coord_2[0] + coord_3[0])
+        # print(coord_1[1] + coord_2[1] + coord_3[1])
+        if (
+            coord_1[0] + coord_2[0] + coord_3[0] == 132
+            and coord_1[1] + coord_2[1] + coord_3[1] == 124
+        ):
+            final_coord = _get_coordinates(grid, "2026")
+            return f"{final_coord[0]}{final_coord[1]}"
+    return ""
 
 
 def print_grid(grid: list[list[str]]):
-    os.system("clear")
+    # os.system("clear")
     for g in grid:
         print("".join(f"{gg!s:<{8}}" for gg in g))
 
@@ -124,8 +132,9 @@ if __name__ in "__main__":
     )
 
     print(lights)
-    grid = _get_grid(lights)
-    print_grid(grid)
-    print(grid)
-    coord = _get_coordinates(grid, "1")
-    print(coord)
+    for rotation in range(4):
+        grid = _get_grid(lights, rotation)
+        print_grid(grid)
+        print("--------------------")
+    # coord = _get_coordinates(grid, "1")
+    # print(coord)
