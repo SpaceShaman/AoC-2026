@@ -91,22 +91,37 @@ def part_1() -> str:
     return get_middle_light_id(INPUT)
 
 
-def part_2() -> str:
+def part_2() -> tuple[int, int]:
     for rotation in range(4):
         grid = _get_grid(_prepare_lights(INPUT), rotation)
-        print_grid(grid)
+        # print_grid(grid)
+        expected_coord_1 = (30, 47)
+        expected_coord_2 = (59, 29)
+        expected_coord_3 = (35, 56)
         coord_1 = _get_coordinates(grid, "1")
         coord_2 = _get_coordinates(grid, "2")
         coord_3 = _get_coordinates(grid, "3")
-        # print(coord_1[0] + coord_2[0] + coord_3[0])
-        # print(coord_1[1] + coord_2[1] + coord_3[1])
+        print(coord_2[1] - coord_1[1])
+        print(expected_coord_2[1] - expected_coord_1[1])
+        print("---------")
+        print(coord_2[0] - coord_1[0])
+        print(expected_coord_2[0] - expected_coord_1[0])
+        print("---------")
+        print(coord_3[1] - coord_1[1])
+        print(expected_coord_3[1] - expected_coord_1[1])
+        print("---------")
+        print(coord_3[0] - coord_1[0])
+        print(expected_coord_3[0] - expected_coord_1[0])
+        print()
         if (
-            coord_1[0] + coord_2[0] + coord_3[0] == 132
-            and coord_1[1] + coord_2[1] + coord_3[1] == 124
+            coord_2[1] - coord_1[1] == expected_coord_2[1] - expected_coord_1[1]
+            and coord_2[0] - coord_1[0] == expected_coord_2[0] - expected_coord_1[0]
         ):
             final_coord = _get_coordinates(grid, "2026")
-            return f"{final_coord[0]}{final_coord[1]}"
-    return ""
+            return expected_coord_1[1] - coord_1[1] + final_coord[1], expected_coord_1[
+                0
+            ] - coord_1[0] + final_coord[0]
+    return (0, 0)
 
 
 def print_grid(grid: list[list[str]]):
@@ -117,24 +132,24 @@ def print_grid(grid: list[list[str]]):
 
 if __name__ in "__main__":
     # print(part_1())
-    # print(part_2())
+    print(part_2())
 
-    lights = _prepare_lights(
-        {
-            "7": ["8"],
-            "6": ["9", "8"],
-            "1": ["4", "6"],
-            "5": ["7", "6", "2"],
-            "9": ["2", "4"],
-            "3": ["1"],
-            "8": ["3", "7"],
-        }
-    )
-
-    print(lights)
-    for rotation in range(4):
-        grid = _get_grid(lights, rotation)
-        print_grid(grid)
-        print("--------------------")
-    # coord = _get_coordinates(grid, "1")
-    # print(coord)
+    # lights = _prepare_lights(
+    #     {
+    #         "7": ["8"],
+    #         "6": ["9", "8"],
+    #         "1": ["4", "6"],
+    #         "5": ["7", "6", "2"],
+    #         "9": ["2", "4"],
+    #         "3": ["1"],
+    #         "8": ["3", "7"],
+    #     }
+    # )
+    #
+    # print(lights)
+    # for rotation in range(4):
+    #     grid = _get_grid(lights, rotation)
+    #     print_grid(grid)
+    #     print("--------------------")
+    # # coord = _get_coordinates(grid, "1")
+    # # print(coord)
