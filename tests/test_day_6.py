@@ -1,12 +1,12 @@
-from day_6 import _get_coordinates, _prepare_lights, get_middle_light_id, part_1
+from day_6 import _get_coordinates, _prepare_lights, get_middle_light_id, part_1, part_2
 
 
 def test_day_6_part_1():
     assert part_1() == "1594"
 
 
-# def test_day_6_part_2():
-#     assert part_2() == 1965
+def test_day_6_part_2():
+    assert part_2() == (31, 47)
 
 
 INPUT = {
