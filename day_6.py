@@ -12,7 +12,7 @@ type Lights = dict[str, list[str]]
 type Grid = list[list[str]]
 
 
-def get_middle_light_id(lights: Lights, lights_prepared: bool = False) -> str:
+def get_middle_light_id(lights: Lights) -> str:
     grid = _get_grid(_prepare_lights(lights))
     grid_center = int((len(grid) - 1) / 2)
     return grid[grid_center][grid_center]
@@ -98,10 +98,7 @@ def part_2() -> tuple[int, int]:
         expected_coord_2 = (59, 29)
         coord_1 = _get_coordinates(grid, "1")
         coord_2 = _get_coordinates(grid, "2")
-        if (
-            coord_2[1] - coord_1[1] == expected_coord_2[1] - expected_coord_1[1]
-            and coord_2[0] - coord_1[0] == expected_coord_2[0] - expected_coord_1[0]
-        ):
+        if coord_2[1] - coord_1[1] == expected_coord_2[1] - expected_coord_1[1]:
             final_coord = _get_coordinates(grid, "2026")
             return expected_coord_1[1] - coord_1[1] + final_coord[1], expected_coord_1[
                 0
