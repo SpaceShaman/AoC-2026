@@ -14,7 +14,6 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
         keys = _get_keys(ins)
         if "is at" in ins:
             known_locations[keys[0]] = _get_at_location(ins)
-    print(len(known_locations))
     while True:
         for ins in [i for i in instructions if i not in known_locations]:
             if "+" in ins or "-" in ins:
@@ -42,7 +41,9 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
                         keys[1], ins, known_locations
                     )
         if any(_key in known_locations for _key in ins_keys):
-            if "+" in ins or "-" in ins:
+            if "is at" in instruction:
+                return known_locations[ins_keys[0]]
+            if "+" in instruction or "-" in instruction:
                 return _get_additive_location(
                     instruction, known_locations[ins_keys[-1]]
                 )
@@ -166,5 +167,5 @@ def part_2() -> tuple[int, int]:
 
 
 if __name__ in "__main__":
-    # print(part_1())
+    print(part_1())
     print(part_2())

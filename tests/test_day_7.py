@@ -1,4 +1,4 @@
-from day_7 import get_location, part_1
+from _day_7 import get_location, part_1
 
 
 def test_day_7_part_1():
