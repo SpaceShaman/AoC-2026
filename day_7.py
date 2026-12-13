@@ -4,11 +4,9 @@ INPUT = get_input(day=7).splitlines()
 
 
 def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
-    # if key not in instructions:
-    #     for k, ins in instructions.items():
-    #         if key in ins:
-    #             return _get_reverse_location(key, (k, ins))
     instruction = _get_instruction(key, instructions)
+    if not instruction.startswith(key):
+        return _get_reverse_location(key, instruction, instructions)
     if "at" in instruction:
         return _get_at_location(instruction)
     if "+" in instruction or "-" in instruction:
@@ -22,16 +20,30 @@ def _get_instruction(key: str, instructions: list[str]) -> str:
     for instruction in instructions:
         if instruction.startswith(f"{key} is "):
             return instruction
-    return ""
+    for instruction in instructions:
+        if f" {key}" in instruction:
+            return instruction
+    raise ValueError
 
 
-def _get_reverse_location(key: str, instruction: tuple[str, str]) -> tuple[int, int]:
-    keys = [instruction[0]]
-    splited_ins = instruction[1].split()
-    keys.append(splited_ins[-1])
-    keys.append(splited_ins[-3])
-    print(keys)
-    return 0, 0
+def _get_reverse_location(
+    key: str, instruction: str, instructions: list[str]
+) -> tuple[int, int]:
+    splited_ins = instruction.split()
+    keys = [splited_ins[0], splited_ins[-3], splited_ins[-1]]
+    first_cords = get_location(keys[0], instructions)
+    if key == keys[2]:
+        second_codrs = get_location(keys[1], instructions)
+        return (
+            int(2 * first_cords[0] - second_codrs[0]),
+            int(2 * first_cords[1] - second_codrs[1]),
+        )
+    else:
+        second_codrs = get_location(keys[2], instructions)
+        return (
+            int(-second_codrs[0] + 2 * first_cords[0]),
+            int(-second_codrs[1] + 2 * first_cords[1]),
+        )
 
 
 def _get_at_location(instruction: str) -> tuple[int, int]:
