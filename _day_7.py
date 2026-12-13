@@ -1,5 +1,4 @@
 import operator
-import re
 
 from utils import get_input
 
@@ -8,14 +7,12 @@ INPUT = get_input(day=7).splitlines()
 
 def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
     known_locations = {}
-    for ins in instructions:
-        keys = _get_keys(ins)
-        if "is at" in ins:
-            known_locations[keys[0]] = _get_at_location(ins)
-    while True:
+    while key not in known_locations:
         for ins in [i for i in instructions if i not in known_locations]:
+            keys = _get_keys(ins)
+            if "is at" in ins:
+                known_locations[keys[0]] = _get_at_location(ins)
             if "+" in ins or "-" in ins:
-                keys = _get_keys(ins)
                 if keys[-1] in known_locations:
                     known_locations[keys[0]] = _get_additive_location(
                         ins, known_locations[keys[-1]]
@@ -25,7 +22,6 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
                         ins, known_locations[keys[0]], reverse=True
                     )
             if "between" in ins:
-                keys = _get_keys(ins)
                 if keys[1] in known_locations and keys[2] in known_locations:
                     known_locations[keys[0]] = _get_between_location(
                         ins, known_locations
@@ -38,9 +34,8 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
                     known_locations[keys[1]] = _get_reverse_between_location(
                         keys[1], ins, known_locations
                     )
-        if key in known_locations:
-            return known_locations[key]
-        print(len(known_locations))
+
+    return known_locations[key]
 
 
 def _get_reverse_between_location(
@@ -98,31 +93,6 @@ def _get_additive_operator(additive: str, reverse: bool):
     if reverse:
         return operator.add if not "+" in additive else operator.sub
     return operator.add if "+" in additive else operator.sub
-
-
-def _filter_instructions(
-    instructions: list[str],
-    instruction: str,
-    filtered: set[str] | None = None,
-    already_filtered: set[str] | None = None,
-) -> set[str]:
-    if not filtered:
-        filtered = set()
-    if not already_filtered:
-        already_filtered = set()
-    already_filtered.add(instruction)
-    for key in _get_keys(instruction):
-        pattern = re.compile(rf"\b{key}\b")
-        matches = [text for text in instructions if pattern.search(text)]
-        filtered.update(matches)
-    for idx, ins in enumerate(instructions):
-        if ins in filtered:
-            del instructions[idx]
-    for ins in [f for f in filtered if f not in already_filtered]:
-        filtered.update(
-            _filter_instructions(instructions, ins, filtered, already_filtered)
-        )
-    return filtered
 
 
 def _get_keys(instruction: str) -> list[str]:
