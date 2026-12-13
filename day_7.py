@@ -39,9 +39,10 @@ def get_location(key: str, instructions: dict[str, str]) -> tuple[int, int]:
     return 0, 0
 
 
-# def part_1() -> tuple[int,int]: ...
+def part_1() -> tuple[int, int]:
+    return get_location("SHOVEL", prepare_input(INPUT))
+
 
 if __name__ in "__main__":
-    # print(part_1())
+    print(part_1())
     # print(part_2())
-    ...

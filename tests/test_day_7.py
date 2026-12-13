@@ -1,9 +1,10 @@
-from day_7 import get_location, prepare_input
+from day_7 import get_location, part_1, prepare_input
 
-# def test_day_7_part_1():
-#     assert part_1() == "1594"
-#
-#
+
+def test_day_7_part_1():
+    assert part_1() == (13317, 17582)
+
+
 # def test_day_7_part_2():
 #     assert part_2() == (31, 47)
 
