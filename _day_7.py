@@ -23,11 +23,21 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
                     known_locations[keys[0]] = _get_additive_location(
                         ins, known_locations[keys[-1]]
                     )
+                elif keys[0] in known_locations:
+                    print("KNOWN")
             if "between" in ins:
                 keys = _get_keys(ins)
                 if keys[1] in known_locations and keys[2] in known_locations:
                     known_locations[keys[0]] = _get_between_location(
                         ins, known_locations
+                    )
+                elif key[0] in known_locations and keys[1] in known_locations:
+                    known_locations[keys[2]] = _get_reverse_between_location(
+                        keys[2], ins, instructions
+                    )
+                elif key[0] in known_locations and keys[2] in known_locations:
+                    known_locations[keys[1]] = _get_reverse_between_location(
+                        keys[1], ins, instructions
                     )
         if any(_key in known_locations for _key in ins_keys):
             if "+" in ins or "-" in ins:
@@ -37,6 +47,26 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
             if "between" in instruction:
                 return _get_between_location(instruction, known_locations)
         print(len(known_locations))
+
+
+def _get_reverse_between_location(
+    key: str, instruction: str, instructions: list[str]
+) -> tuple[int, int]:
+    splited_ins = instruction.split()
+    keys = [splited_ins[0], splited_ins[-3], splited_ins[-1]]
+    first_cords = get_location(keys[0], instructions)
+    if key == keys[2]:
+        second_codrs = get_location(keys[1], instructions)
+        return (
+            int(2 * first_cords[0] - second_codrs[0]),
+            int(2 * first_cords[1] - second_codrs[1]),
+        )
+    else:
+        second_codrs = get_location(keys[2], instructions)
+        return (
+            int(-second_codrs[0] + 2 * first_cords[0]),
+            int(-second_codrs[1] + 2 * first_cords[1]),
+        )
 
 
 def _get_at_location(instruction: str) -> tuple[int, int]:
@@ -125,5 +155,5 @@ def part_2() -> tuple[int, int]:
 
 
 if __name__ in "__main__":
-    print(part_1())
-    # print(part_2())
+    # print(part_1())
+    print(part_2())

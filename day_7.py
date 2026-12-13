@@ -1,3 +1,5 @@
+import operator
+
 from utils import get_input
 
 INPUT = get_input(day=7).splitlines()
@@ -57,14 +59,13 @@ def _get_additive_location(
     splited_ins = instruction.split()
     from_cords = get_location(splited_ins[-1], instructions)
     additives = splited_ins[2].split(",")
-    if "-" in additives[0]:
-        x = from_cords[0] - int(additives[0][1:])
-    else:
-        x = from_cords[0] + int(additives[0][1:])
-    if "-" in additives[1]:
-        y = from_cords[1] - int(additives[1][1:])
-    else:
-        y = from_cords[1] + int(additives[1][1:])
+
+    operation = operator.add if "+" in additives[0] else operator.sub
+    x = operation(from_cords[0], int(additives[0][1:]))
+
+    operation = operator.add if "+" in additives[1] else operator.sub
+    y = operation(from_cords[1], int(additives[1][1:]))
+
     return x, y
 
 
