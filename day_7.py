@@ -11,6 +11,8 @@ def prepare_input(input: list[str]):
 
 
 def get_location(key: str, instructions: dict[str, str]) -> tuple[int, int]:
+    if key not in instructions:
+        return 0, 0
     ins = instructions[key]
     if "at" in ins:
         return _get_at_location(ins)
@@ -49,15 +51,20 @@ def _get_between_location(
     splited_ins = instruction[len("between ") :].split(" and ")
     first_cords = get_location(splited_ins[0], instructions)
     second_cords = get_location(splited_ins[1], instructions)
-    x = int(first_cords[0] - (first_cords[0] - second_cords[0]) / 2)
-    y = int(first_cords[1] - (first_cords[1] - second_cords[1]) / 2)
-    return x, y
+    return (
+        int(first_cords[0] - (first_cords[0] - second_cords[0]) / 2),
+        int(first_cords[1] - (first_cords[1] - second_cords[1]) / 2),
+    )
 
 
 def part_1() -> tuple[int, int]:
     return get_location("SHOVEL", prepare_input(INPUT))
 
 
+def part_2() -> tuple[int, int]:
+    return get_location("X", prepare_input(INPUT))
+
+
 if __name__ in "__main__":
-    print(part_1())
-    # print(part_2())
+    # print(part_1())
+    print(part_2())

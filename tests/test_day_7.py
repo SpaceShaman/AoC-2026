@@ -31,7 +31,7 @@ def test_get_is_at_location():
     assert get_location("A", INPUT) == (10606, 13707)
 
 
-def test_get_fixed_location():
+def test_get_additive_location():
     assert get_location("B", INPUT) == (10623, 13546)
 
 
