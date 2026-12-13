@@ -8,7 +8,7 @@ INPUT = get_input(day=7).splitlines()
 def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
     known_locations = {}
     while key not in known_locations:
-        for ins in [i for i in instructions if i not in known_locations]:
+        for ins in instructions:
             keys = _get_keys(ins)
             if "is at" in ins:
                 known_locations[keys[0]] = _get_at_location(ins)
@@ -124,4 +124,4 @@ def part_2() -> tuple[int, int]:
 
 if __name__ in "__main__":
     print(part_1())
-    print(part_2())
+    # print(part_2())
