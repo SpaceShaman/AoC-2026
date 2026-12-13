@@ -7,8 +7,6 @@ INPUT = get_input(day=7).splitlines()
 
 
 def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
-    instruction = _get_instruction(key, instructions)
-    ins_keys = _get_keys(instruction)
     known_locations = {}
     for ins in instructions:
         keys = _get_keys(ins)
@@ -24,7 +22,7 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
                     )
                 elif keys[0] in known_locations:
                     known_locations[keys[-1]] = _get_additive_location(
-                        ins, known_locations[keys[0]]
+                        ins, known_locations[keys[0]], reverse=True
                     )
             if "between" in ins:
                 keys = _get_keys(ins)
@@ -40,20 +38,8 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
                     known_locations[keys[1]] = _get_reverse_between_location(
                         keys[1], ins, known_locations
                     )
-        if any(_key in known_locations for _key in ins_keys):
-            if "is at" in instruction:
-                return known_locations[ins_keys[0]]
-            if "+" in instruction or "-" in instruction:
-                return _get_additive_location(
-                    instruction, known_locations[ins_keys[-1]]
-                )
-            if "between" in instruction:
-                if ins_keys[1] in known_locations and ins_keys[2] in known_locations:
-                    return _get_between_location(instruction, known_locations)
-                elif ins_keys[0] in known_locations and ins_keys[1] in known_locations:
-                    return _get_reverse_between_location(
-                        ins_keys[2], ins, known_locations
-                    )
+        if key in known_locations:
+            return known_locations[key]
         print(len(known_locations))
 
 
