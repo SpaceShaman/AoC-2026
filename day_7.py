@@ -3,24 +3,35 @@ from utils import get_input
 INPUT = get_input(day=7).splitlines()
 
 
-def prepare_input(input: list[str]):
-    return {
-        instruction.split(" is ")[0]: instruction.split(" is ")[1]
-        for instruction in input
-    }
-
-
-def get_location(key: str, instructions: dict[str, str]) -> tuple[int, int]:
-    if key not in instructions:
-        return 0, 0
-    ins = instructions[key]
-    if "at" in ins:
-        return _get_at_location(ins)
-    if "+" in ins or "-" in ins:
-        return _get_additive_location(ins, instructions)
-    if "between" in ins:
-        return _get_between_location(ins, instructions)
+def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
+    # if key not in instructions:
+    #     for k, ins in instructions.items():
+    #         if key in ins:
+    #             return _get_reverse_location(key, (k, ins))
+    instruction = _get_instruction(key, instructions)
+    if "at" in instruction:
+        return _get_at_location(instruction)
+    if "+" in instruction or "-" in instruction:
+        return _get_additive_location(instruction, instructions)
+    if "between" in instruction:
+        return _get_between_location(instruction, instructions)
     raise ValueError
+
+
+def _get_instruction(key: str, instructions: list[str]) -> str:
+    for instruction in instructions:
+        if instruction.startswith(f"{key} is "):
+            return instruction
+    return ""
+
+
+def _get_reverse_location(key: str, instruction: tuple[str, str]) -> tuple[int, int]:
+    keys = [instruction[0]]
+    splited_ins = instruction[1].split()
+    keys.append(splited_ins[-1])
+    keys.append(splited_ins[-3])
+    print(keys)
+    return 0, 0
 
 
 def _get_at_location(instruction: str) -> tuple[int, int]:
@@ -29,11 +40,11 @@ def _get_at_location(instruction: str) -> tuple[int, int]:
 
 
 def _get_additive_location(
-    instruction: str, instructions: dict[str, str]
+    instruction: str, instructions: list[str]
 ) -> tuple[int, int]:
     splited_ins = instruction.split()
     from_cords = get_location(splited_ins[-1], instructions)
-    additives = splited_ins[0].split(",")
+    additives = splited_ins[2].split(",")
     if "-" in additives[0]:
         x = from_cords[0] - int(additives[0][1:])
     else:
@@ -45,12 +56,10 @@ def _get_additive_location(
     return x, y
 
 
-def _get_between_location(
-    instruction: str, instructions: dict[str, str]
-) -> tuple[int, int]:
-    splited_ins = instruction[len("between ") :].split(" and ")
-    first_cords = get_location(splited_ins[0], instructions)
-    second_cords = get_location(splited_ins[1], instructions)
+def _get_between_location(instruction: str, instructions: list[str]) -> tuple[int, int]:
+    splited_ins = instruction.split()
+    first_cords = get_location(splited_ins[-3], instructions)
+    second_cords = get_location(splited_ins[-1], instructions)
     return (
         int(first_cords[0] - (first_cords[0] - second_cords[0]) / 2),
         int(first_cords[1] - (first_cords[1] - second_cords[1]) / 2),
@@ -58,11 +67,11 @@ def _get_between_location(
 
 
 def part_1() -> tuple[int, int]:
-    return get_location("SHOVEL", prepare_input(INPUT))
+    return get_location("SHOVEL", INPUT)
 
 
 def part_2() -> tuple[int, int]:
-    return get_location("X", prepare_input(INPUT))
+    return get_location("X", INPUT)
 
 
 if __name__ in "__main__":

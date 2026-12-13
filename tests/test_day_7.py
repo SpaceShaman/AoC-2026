@@ -1,4 +1,4 @@
-from day_7 import get_location, part_1, prepare_input
+from day_7 import get_location, part_1
 
 
 def test_day_7_part_1():
@@ -9,18 +9,16 @@ def test_day_7_part_1():
 #     assert part_2() == (31, 47)
 
 
-INPUT = prepare_input(
-    [
-        "A is at 10606,13707",
-        "B is +17,-161 from A",
-        "C is -91,+60 from D",
-        "E is at 10379,13888",
-        "G is +0,-0 from H",
-        "SHOVEL is between F and C",
-        "F is at 9960,13817",
-        "D is between E and B",
-    ]
-)
+INPUT = [
+    "A is at 10606,13707",
+    "B is +17,-161 from A",
+    "C is -91,+60 from D",
+    "E is at 10379,13888",
+    "G is +0,-0 from H",
+    "SHOVEL is between F and C",
+    "F is at 9960,13817",
+    "D is between E and B",
+]
 
 
 def test_get_shovel_location():
