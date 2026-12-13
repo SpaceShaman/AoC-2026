@@ -1,3 +1,4 @@
+import operator
 import re
 
 from utils import get_input
@@ -9,14 +10,13 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
     instruction = _get_instruction(key, instructions)
     ins_keys = _get_keys(instruction)
     known_locations = {}
-    filtered = _filter_instructions(instructions, instruction)
-    for ins in filtered:
+    for ins in instructions:
         keys = _get_keys(ins)
         if "is at" in ins:
             known_locations[keys[0]] = _get_at_location(ins)
     print(len(known_locations))
     while True:
-        for ins in [i for i in filtered if i not in known_locations]:
+        for ins in [i for i in instructions if i not in known_locations]:
             if "+" in ins or "-" in ins:
                 keys = _get_keys(ins)
                 if keys[-1] in known_locations:
@@ -24,20 +24,22 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
                         ins, known_locations[keys[-1]]
                     )
                 elif keys[0] in known_locations:
-                    print("KNOWN")
+                    known_locations[keys[-1]] = _get_additive_location(
+                        ins, known_locations[keys[0]]
+                    )
             if "between" in ins:
                 keys = _get_keys(ins)
                 if keys[1] in known_locations and keys[2] in known_locations:
                     known_locations[keys[0]] = _get_between_location(
                         ins, known_locations
                     )
-                elif key[0] in known_locations and keys[1] in known_locations:
+                elif keys[0] in known_locations and keys[1] in known_locations:
                     known_locations[keys[2]] = _get_reverse_between_location(
-                        keys[2], ins, instructions
+                        keys[2], ins, known_locations
                     )
-                elif key[0] in known_locations and keys[2] in known_locations:
+                elif keys[0] in known_locations and keys[2] in known_locations:
                     known_locations[keys[1]] = _get_reverse_between_location(
-                        keys[1], ins, instructions
+                        keys[1], ins, known_locations
                     )
         if any(_key in known_locations for _key in ins_keys):
             if "+" in ins or "-" in ins:
@@ -45,24 +47,29 @@ def get_location(key: str, instructions: list[str]) -> tuple[int, int]:
                     instruction, known_locations[ins_keys[-1]]
                 )
             if "between" in instruction:
-                return _get_between_location(instruction, known_locations)
+                if ins_keys[1] in known_locations and ins_keys[2] in known_locations:
+                    return _get_between_location(instruction, known_locations)
+                elif ins_keys[0] in known_locations and ins_keys[1] in known_locations:
+                    return _get_reverse_between_location(
+                        ins_keys[2], ins, known_locations
+                    )
         print(len(known_locations))
 
 
 def _get_reverse_between_location(
-    key: str, instruction: str, instructions: list[str]
+    key: str, instruction: str, locations: dict[str, tuple[int, int]]
 ) -> tuple[int, int]:
     splited_ins = instruction.split()
     keys = [splited_ins[0], splited_ins[-3], splited_ins[-1]]
-    first_cords = get_location(keys[0], instructions)
+    first_cords = locations[keys[0]]
     if key == keys[2]:
-        second_codrs = get_location(keys[1], instructions)
+        second_codrs = locations[keys[1]]
         return (
             int(2 * first_cords[0] - second_codrs[0]),
             int(2 * first_cords[1] - second_codrs[1]),
         )
     else:
-        second_codrs = get_location(keys[2], instructions)
+        second_codrs = locations[keys[2]]
         return (
             int(-second_codrs[0] + 2 * first_cords[0]),
             int(-second_codrs[1] + 2 * first_cords[1]),
@@ -87,19 +94,23 @@ def _get_between_location(
 
 
 def _get_additive_location(
-    instruction: str, from_cords: tuple[int, int]
+    instruction: str, from_cords: tuple[int, int], reverse: bool = False
 ) -> tuple[int, int]:
     splited_ins = instruction.split()
     additives = splited_ins[2].split(",")
-    if "-" in additives[0]:
-        x = from_cords[0] - int(additives[0][1:])
-    else:
-        x = from_cords[0] + int(additives[0][1:])
-    if "-" in additives[1]:
-        y = from_cords[1] - int(additives[1][1:])
-    else:
-        y = from_cords[1] + int(additives[1][1:])
+
+    operation = _get_additive_operator(additives[0], reverse)
+    x = operation(from_cords[0], int(additives[0][1:]))
+
+    operation = _get_additive_operator(additives[1], reverse)
+    y = operation(from_cords[1], int(additives[1][1:]))
     return x, y
+
+
+def _get_additive_operator(additive: str, reverse: bool):
+    if reverse:
+        return operator.add if not "+" in additive else operator.sub
+    return operator.add if "+" in additive else operator.sub
 
 
 def _filter_instructions(
